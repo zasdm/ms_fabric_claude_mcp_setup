@@ -1,0 +1,14 @@
+# Machine-specific / generated — setup.ps1 regenerates this per machine
+.mcp.json
+.mcp.json.new
+
+# Node dependencies — reinstalled per machine (mssql has native binaries)
+node_modules/
+**/node_modules/
+
+# Community skills — cloned per machine by setup.ps1 (kept out of the repo)
+/community/
+
+# Scratch / logs
+*.log
+scratchpad/

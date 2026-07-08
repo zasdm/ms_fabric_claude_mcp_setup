@@ -1,0 +1,17 @@
+{
+  "//": "Reference template. setup.ps1 generates the real .mcp.json with resolved paths — you normally do NOT edit this by hand.",
+  "mcpServers": {
+    "fabric-local": {
+      "command": "npx",
+      "args": ["-y", "@microsoft/fabric-mcp@latest", "server", "start", "--mode", "all"]
+    },
+    "fabric-tools": {
+      "command": "node",
+      "args": ["{{ABSOLUTE_PATH_TO}}/fabric-notebook-mcp/server.mjs"]
+    },
+    "powerbi-modeling": {
+      "command": "{{USERPROFILE}}/.vscode/extensions/analysis-services.powerbi-modeling-mcp-<version>/server/powerbi-modeling-mcp.exe",
+      "args": ["--start"]
+    }
+  }
+}

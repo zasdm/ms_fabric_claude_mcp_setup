@@ -1,0 +1,14 @@
+{
+  "https://zapier.com/api/v4/session/": {
+    "status": 200,
+    "ct": "application/json",
+    "len": 145,
+    "head": "{\"is_logged_in\":false,\"has_signed_up\":false,\"is_masquerade\":false,\"masqueraded_staff_customuser_id\":null,\"current_account_id\":null,\"switches\":{}}"
+  },
+  "https://zapier.com/app/api/zaps/371590103/": {
+    "status": 200,
+    "ct": "text/html; charset=utf-8",
+    "len": 100223,
+    "head": "\n\n\n\n\n\n<!DOCTYPE html>\n<html lang=\"en\"\n      xmlns=\"http://www.w3.org/1999/xhtml\"\n      class=\"home-minimal-html \">\n  <head>\n    <meta charset=\"UTF-8\">\n    \n      \n        <script src=\"https://www.datadoghq-browser-agent.com/us1/v6/datadog-rum.js\" type=\"text/javascript\" crossorigin>\n</script>\n<script>\n    window.location.host === 'zapier.com' && window.DD_RUM && window.DD_RUM.init({\n      clientToken: 'pub4349e70b0ab066269c701340982350b2',\n      applicationId: 'ea6a6ca2-9966-4f41-aaf0-233e6f758137',\n      site: 'datadoghq.com',\n      service: 'web-django',\n      env: 'production',\n      version: 'fc50280c2d72177baef2d482703decef0e3e69ae',\n      sessionSampleRate: 100,\n      defaultPrivacyLevel: 'mask-user-input',\n    });\n</script>\n\n      \n    \n    \n    \n    \n      \n    \n    \n      \n        <script>\n  window.dataLayer = window.dataLayer || [];\n  function gtag() { dataLayer.push(arguments); };\n  gtag('js', new Date());\n  gtag('config', 'GTM-K7GFJTV');\n</script>\n\n<!-- Google Tag Manager -->\n<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async"
+  }
+}

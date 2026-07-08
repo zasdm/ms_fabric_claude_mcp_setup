@@ -1,0 +1,3 @@
+# Local, sensitive — never commit
+.pw-profile/
+node_modules/

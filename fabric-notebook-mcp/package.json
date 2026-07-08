@@ -1,0 +1,10 @@
+{
+  "name": "fabric-tools-mcp",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "description": "MCP server: read/write Fabric notebooks and ANY artifact definition (pipelines, copyjobs, environments, reflex, semantic models), list items, and query lakehouse/warehouse SQL endpoints",
+  "dependencies": {
+    "mssql": "^11.0.1"
+  }
+}

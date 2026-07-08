@@ -1,0 +1,330 @@
+<style>
+  :root {
+    --ink:        #16202b;   /* near-black, cool */
+    --ink-soft:   #4a5866;   /* body text */
+    --mist:       #7c8b99;   /* captions */
+    --paper:      #f5f7f9;   /* page ground, faint blue-grey */
+    --card:       #ffffff;
+    --line:       #dde4ea;
+    --accent:     #0b7285;   /* Fabric teal — the single bold hue */
+    --accent-ink: #075462;
+    --accent-wash:#e4f1f3;
+    --good:       #1f8a53;
+    --warn:       #b26a00;
+    --mono: ui-monospace, "Cascadia Code", "Consolas", monospace;
+    --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  .wrap {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 56px 28px 96px;
+    font-family: var(--sans);
+    color: var(--ink-soft);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    font-weight: 600;
+    margin: 0 0 12px;
+  }
+
+  h1 {
+    font-family: var(--sans);
+    font-size: clamp(30px, 5vw, 44px);
+    line-height: 1.1;
+    color: var(--ink);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    margin: 0 0 14px;
+  }
+
+  .lede {
+    font-size: 18px;
+    color: var(--ink-soft);
+    max-width: 60ch;
+    margin: 0 0 8px;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--line);
+    border: 0;
+    margin: 40px 0;
+  }
+
+  h2 {
+    font-size: 13px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--mist);
+    font-weight: 700;
+    margin: 0 0 20px;
+  }
+
+  /* ---- the one-shot path ---- */
+  .fast {
+    background: var(--accent);
+    color: #fff;
+    border-radius: 12px;
+    padding: 28px 30px;
+    margin: 0 0 20px;
+  }
+  .fast .eyebrow { color: #bfe6ec; }
+  .fast h3 { margin: 0 0 6px; font-size: 22px; color: #fff; letter-spacing: -0.01em; }
+  .fast p { color: #d3edf1; margin: 0 0 18px; max-width: 58ch; }
+  .fast pre { margin: 10px 0 0; }
+  .ministep {
+    display: grid;
+    grid-template-columns: 30px 1fr;
+    gap: 14px;
+    align-items: start;
+    padding: 14px 0;
+    border-top: 1px solid rgba(255,255,255,.14);
+  }
+  .ministep b { color: #fff; font-weight: 650; }
+  .ministep > div { color: #d3edf1; }
+  .mininum {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.16);
+    color: #fff; font-weight: 700; font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono);
+  }
+
+  pre {
+    background: #0d1b23;
+    color: #d7e3ea;
+    font-family: var(--mono);
+    font-size: 13.5px;
+    line-height: 1.7;
+    padding: 16px 18px;
+    border-radius: 8px;
+    overflow-x: auto;
+    border: 1px solid rgba(255,255,255,.08);
+  }
+  pre .c { color: #6f95a3; }      /* comment */
+  pre .p { color: #8fd0dd; }      /* prompt/keyword */
+  code.inline {
+    font-family: var(--mono);
+    font-size: 0.88em;
+    background: var(--accent-wash);
+    color: var(--accent-ink);
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+
+  /* ---- steps ---- */
+  .steps { display: flex; flex-direction: column; gap: 2px; }
+  .step {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 18px;
+    padding: 22px 0;
+    border-top: 1px solid var(--line);
+  }
+  .step:first-child { border-top: 0; }
+  .num {
+    font-family: var(--mono);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-wash);
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .step h4 { margin: 6px 0 6px; font-size: 17px; color: var(--ink); font-weight: 650; }
+  .step p { margin: 0 0 10px; }
+  .step p:last-child { margin-bottom: 0; }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: .04em;
+    padding: 2px 8px; border-radius: 20px;
+    vertical-align: middle;
+    margin-left: 8px;
+  }
+  .tag.once { background: #eef1f4; color: var(--mist); }
+  .tag.each { background: var(--accent-wash); color: var(--accent-ink); }
+
+  /* ---- prereq / info cards ---- */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 620px) { .grid2 { grid-template-columns: 1fr; } .step { grid-template-columns: 32px 1fr; gap: 14px; } .num { width: 32px; height: 32px; font-size: 13px; } }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px 20px;
+  }
+  .card h4 { margin: 0 0 8px; color: var(--ink); font-size: 15px; }
+  .card p { margin: 0; font-size: 14.5px; }
+
+  .note {
+    border-left: 3px solid var(--warn);
+    background: #fdf7ee;
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    font-size: 14.5px;
+    margin: 20px 0 0;
+  }
+  .note strong { color: var(--warn); }
+
+  .check {
+    border-left: 3px solid var(--good);
+    background: #f0f8f3;
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    font-size: 14.5px;
+  }
+  .check strong { color: var(--good); }
+
+  ul.tight { margin: 8px 0 0; padding-left: 20px; }
+  ul.tight li { margin: 4px 0; }
+
+  .foot { margin-top: 48px; font-size: 13px; color: var(--mist); text-align: center; }
+  a { color: var(--accent-ink); }
+</style>
+
+<div class="wrap">
+  <p class="eyebrow">Team Setup &middot; Claude Code &times; Microsoft Fabric</p>
+  <h1>Read Fabric data from inside Claude Code</h1>
+  <p class="lede">This connects Claude Code to Microsoft Fabric so it can list your workspaces, browse lakehouses, and read tables &amp; OneLake files directly. Windows, about 5&nbsp;minutes, done once.</p>
+
+  <hr class="divider" />
+
+  <h2>The fast path</h2>
+  <div class="fast">
+    <p class="eyebrow">Recommended &middot; ~5 min</p>
+    <h3>Run one script</h3>
+    <p>Follow these four clicks exactly. You do <em>not</em> need to understand the script &mdash; just get a PowerShell window open <strong>inside the project folder</strong> and run it.</p>
+
+    <div class="ministep"><span class="mininum">A</span><div>
+      <b>Get the project folder onto your PC.</b> Clone or copy the shared repo (the one containing <code class="inline" style="background:rgba(255,255,255,.15);color:#eaf7f9">setup-fabric-mcp.ps1</code>). Note its location, e.g. <code class="inline" style="background:rgba(255,255,255,.15);color:#eaf7f9">C:\Projects\AI Agentic Workflow</code>.
+    </div></div>
+
+    <div class="ministep"><span class="mininum">B</span><div>
+      <b>Open PowerShell inside that folder.</b> In File Explorer, open the project folder so you see the files. Click the <b>address bar</b> at the top, type <code class="inline" style="background:rgba(255,255,255,.15);color:#eaf7f9">powershell</code>, and press <b>Enter</b>. A blue PowerShell window opens already pointing at the right folder.
+    </div></div>
+
+    <div class="ministep"><span class="mininum">C</span><div>
+      <b>Paste this line and press Enter:</b>
+<pre>powershell -ExecutionPolicy Bypass -File .\setup-fabric-mcp.ps1</pre>
+      A browser window will pop up during the run &mdash; <b>sign in with your work account</b> and pick the subscription when asked. The window closes itself; return to PowerShell and let it finish.
+    </div></div>
+
+    <div class="ministep"><span class="mininum">D</span><div>
+      <b>Fully quit and reopen VS Code.</b> Close <em>every</em> VS Code window, then open the project folder again in VS Code.
+    </div></div>
+  </div>
+  <div class="check"><strong>Check it worked:</strong> in Claude Code, type <em>&ldquo;list my Fabric workspaces.&rdquo;</em> If a list of workspaces comes back, you're done. The manual steps below are only if you'd rather do it by hand or the script hits a snag.</div>
+
+  <hr class="divider" />
+
+  <h2>What it sets up</h2>
+  <div class="grid2">
+    <div class="card">
+      <h4>Azure CLI</h4>
+      <p>Provides your Microsoft identity. The Fabric server signs in with your <code class="inline">az login</code> credentials &mdash; no separate password.</p>
+    </div>
+    <div class="card">
+      <h4>Node.js (LTS)</h4>
+      <p>Runs the Fabric MCP server locally via <code class="inline">npx</code>. Nothing is deployed &mdash; it starts on demand on your machine.</p>
+    </div>
+    <div class="card">
+      <h4>az&nbsp;login</h4>
+      <p>A one-time browser sign-in to your Azure tenant. This is what grants read access to Fabric.</p>
+    </div>
+    <div class="card">
+      <h4>.mcp.json</h4>
+      <p>Tells Claude Code to launch the <code class="inline">fabric-local</code> server. Lives in the project folder &mdash; commit it and teammates inherit it.</p>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <h2>Manual path &mdash; if you skip the script</h2>
+  <p style="margin:-6px 0 22px;font-size:14.5px;">Run steps 1&ndash;3 in a <strong>PowerShell window</strong>. To open one: press the <b>Windows key</b>, type <code class="inline">powershell</code>, and press <b>Enter</b>. Type each command and press <b>Enter</b> after it.</p>
+  <div class="steps">
+
+    <div class="step">
+      <div class="num">1</div>
+      <div>
+        <h4>Install Azure CLI <span class="tag once">once</span></h4>
+        <p>In PowerShell:</p>
+<pre>winget install --exact --id Microsoft.AzureCLI</pre>
+        <p>Or the installer at <a href="https://aka.ms/installazurecliwindows">aka.ms/installazurecliwindows</a>.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">2</div>
+      <div>
+        <h4>Install Node.js LTS <span class="tag once">once</span></h4>
+<pre>winget install --exact --id OpenJS.NodeJS.LTS</pre>
+        <p>Or download from <a href="https://nodejs.org">nodejs.org</a>.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">3</div>
+      <div>
+        <h4>Sign in to Azure <span class="tag once">once</span></h4>
+        <p>Opens a browser. Pick your work account and the correct subscription/tenant.</p>
+<pre>az login</pre>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">4</div>
+      <div>
+        <h4>Add the MCP config <span class="tag once">once per project</span></h4>
+        <p>In VS Code, open the project folder, create a new file named exactly <code class="inline">.mcp.json</code> in the top level of the folder, and paste this in:</p>
+<pre>{
+  "mcpServers": {
+    "fabric-local": {
+      "command": "npx",
+      "args": ["-y", "@microsoft/fabric-mcp@latest",
+               "server", "start", "--mode", "all"]
+    }
+  }
+}</pre>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">5</div>
+      <div>
+        <h4>Restart VS Code <span class="tag each">after install</span></h4>
+        <p>Fully quit <em>all</em> windows and reopen. New tools inherit the updated PATH, and Claude Code launches the Fabric server. Confirm with: <em>&ldquo;list my Fabric workspaces.&rdquo;</em></p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="note">
+    <strong>Locked-down machine, no admin?</strong> The Azure CLI MSI needs admin to install. If your team can't elevate, install both tools per-user with <a href="https://scoop.sh">Scoop</a> instead &mdash; <code class="inline">scoop install azure-cli nodejs</code> &mdash; which lives entirely in your user profile and never prompts for admin.
+  </div>
+
+  <hr class="divider" />
+
+  <h2>Troubleshooting</h2>
+  <ul class="tight">
+    <li><strong>&ldquo;az / node is not recognized&rdquo;</strong> &mdash; the terminal was open before install. Close it and open a fresh one, or restart VS Code.</li>
+    <li><strong>Fabric tools don't appear in Claude Code</strong> &mdash; make sure you fully quit <em>every</em> VS Code window (check the tray), then reopen.</li>
+    <li><strong>Auth / permission errors reading a workspace</strong> &mdash; you're signed in, but your Azure account lacks access to that Fabric workspace. Ask your Fabric admin to grant it.</li>
+    <li><strong>Wrong subscription</strong> &mdash; run <code class="inline">az login --tenant &lt;tenant-id&gt;</code> to target the right tenant.</li>
+  </ul>
+
+  <p class="foot">Fabric MCP server: <code class="inline">@microsoft/fabric-mcp</code> &middot; read-only operations used here: list workspaces, list items, list/inspect tables, browse OneLake.</p>
+</div>

@@ -1,0 +1,148 @@
+{
+  "zapId": "371590103",
+  "finalUrl": "https://zapier.com/app/login?next=%2Feditor%2F371590103&redirect_cause=auth-required",
+  "authHeaderSeen": "Bearer {\"_re…",
+  "tokenFound": true,
+  "storageKeys": {
+    "local": [
+      "optimizely_data$$04f74693-eeb9-4b7b-8144-aefeb6807681$$5860566053421056$$visitor_profile",
+      "_uetvid_exp",
+      "optimizely_data$$04f74693-eeb9-4b7b-8144-aefeb6807681$$5860566053421056$$layer_states",
+      "builderVisitorId",
+      "jwt-refresh-state",
+      "_gcl_ls",
+      "optimizely_data$$04f74693-eeb9-4b7b-8144-aefeb6807681$$5860566053421056$$session_state",
+      "_uetsid",
+      "lastExternalReferrerTime",
+      "_uetsid_exp",
+      "optimizely_data$$pending_events",
+      "optimizely_data$$04f74693-eeb9-4b7b-8144-aefeb6807681$$5860566053421056$$contextual_mab",
+      "optimizely_data$$04f74693-eeb9-4b7b-8144-aefeb6807681$$5860566053421056$$variation_map",
+      "_uetvid",
+      "lastExternalReferrer",
+      "optimizely_data$$04f74693-eeb9-4b7b-8144-aefeb6807681$$5860566053421056$$event_queue",
+      "optimizely_data$$04f74693-eeb9-4b7b-8144-aefeb6807681$$5860566053421056$$events",
+      "optimizely_data$$04f74693-eeb9-4b7b-8144-aefeb6807681$$5860566053421056$$tracker_optimizely",
+      "li_adsId"
+    ],
+    "session": [
+      "_fs_tab_id",
+      "04f74693-eeb9-4b7b-8144-aefeb6807681-next-page-view-referrer",
+      "tt_appInfo",
+      "sentryReplaySession",
+      "04f74693-eeb9-4b7b-8144-aefeb6807681-previous-location",
+      "tt_sessionId",
+      "tt_pixel_session_index",
+      "page_view_id"
+    ]
+  },
+  "netlog": [
+    {
+      "url": "https://zapier.com/api/v1/access/permissions",
+      "status": 301,
+      "ct": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://zapier.com/api/v4/session",
+      "status": 200,
+      "ct": "application/json"
+    },
+    {
+      "url": "https://zapier.com/app/login?next=%2Feditor%2F371590103&redirect_cause=auth-required",
+      "status": 200,
+      "ct": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://design-system-bff.zapier.com/api/v3/navigation-data/topbar?is_admin_hub_enabled=false&is_workspaces_enabled=false&is_workspace=false",
+      "status": 200,
+      "ct": "application/json; charset=utf-8"
+    },
+    {
+      "url": "https://zapier.com/api/v4/session",
+      "status": 200,
+      "ct": "application/json"
+    },
+    {
+      "url": "https://zapier.com/api/v4/session/",
+      "status": 200,
+      "ct": "application/json"
+    },
+    {
+      "url": "https://zapier.com/api/v3/profiles",
+      "status": 401,
+      "ct": "application/json"
+    },
+    {
+      "url": "https://zapier.com/api/v4/tracking/event/",
+      "status": 200,
+      "ct": "application/json; charset=UTF-8"
+    },
+    {
+      "url": "https://design-system-bff.zapier.com/api/v3/navigation-data/topbar?is_admin_hub_enabled=false&is_workspaces_enabled=false&is_workspace=false",
+      "status": 200,
+      "ct": "application/json; charset=utf-8"
+    },
+    {
+      "url": "https://zapier.com/api/v3/events",
+      "status": 200,
+      "ct": "application/json"
+    },
+    {
+      "url": "https://zapier.com/api/v4/zaps/371590103/",
+      "status": 401,
+      "ct": "application/json"
+    },
+    {
+      "url": "https://zapier.com/api/v4/zaps/371590103/versions/latest/",
+      "status": 404,
+      "ct": "application/json"
+    },
+    {
+      "url": "https://zapier.com/api/v3/zaps/371590103/",
+      "status": 404,
+      "ct": "application/json"
+    },
+    {
+      "url": "https://zapier.com/app/api/zaps/371590103/",
+      "status": 200,
+      "ct": "text/html; charset=utf-8"
+    }
+  ],
+  "direct": [
+    {
+      "url": "https://zapier.com/api/v4/zaps/371590103/",
+      "status": 401,
+      "json": {
+        "detail": "Bearer token not valid"
+      },
+      "len": 35
+    },
+    {
+      "url": "https://zapier.com/api/v4/zaps/371590103/versions/latest/",
+      "status": 404,
+      "json": {
+        "errors": [
+          "Not Found"
+        ]
+      },
+      "len": 25
+    },
+    {
+      "url": "https://zapier.com/api/v3/zaps/371590103/",
+      "status": 404,
+      "json": {
+        "errors": [
+          "Not Found"
+        ]
+      },
+      "len": 25
+    },
+    {
+      "url": "https://zapier.com/app/api/zaps/371590103/",
+      "status": 200,
+      "json": null,
+      "len": 100223
+    }
+  ],
+  "captures": []
+}
